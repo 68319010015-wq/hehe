@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>รายวิชา การพัฒนาซอฟต์แวร์ด้วยเทคโนโลยี - ฉบับเนื้อหาละเอียด</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        /* --- 1. SETTING & CONFIGURATION (เน้นอ่านง่าย สบายตา) --- */
+        :root {
+            --emerald-dark: #022c22;     /* ตัวอักษรหลัก สีเขียวเข้มจัด */
+            --emerald-medium: #047857;   /* หัวข้อย่อย สีเขียวมรกตเข้ม */
+            --emerald-bright: #10b981;   /* ไฮไลท์/เส้นตัด */
+            --emerald-bg: #f0fdf4;       /* พื้นหลังสไลด์ เขียวอ่อนสบายตา */
+            --white: #ffffff;
+        }
+
+        * { box-sizing: border-box; }
+        body {
+            background-color: #064e3b;
+            font-family: 'IBM Plex Sans Thai', sans-serif;
+            margin: 0;
+            padding: 15px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+        }
+
+        /* --- 2. SLIDESHOW CONTAINER (16:9 Standard) --- */
+        .slideshow-container {
+            max-width: 1366px;
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            position: relative;
+            background-color: var(--white);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 40px 80px rgba(0, 0, 0, 0.5);
+            border: 6px solid var(--emerald-dark);
+        }
+
+        .mySlides {
+            display: none;
+            height: 100%;
+            width: 100%;
+        }
+
+        /* --- 3. SLIDE CONTENT DESIGN (เน้นข้อมูลแน่น ตัวอักษรใหญ่) --- */
+        .slide-content {
+            background-color: var(--emerald-bg);
+            width: 100%;
+            height: 100%;
+            padding: 50px 90px;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            color: var(--emerald-dark);
+        }
+
+        /* Typography (เน้นขนาดใหญ่และหนาชัดเจน) */
+        h1 { font-size: 76px; font-weight: 700; color: var(--emerald-dark); margin: 0 0 10px 0; line-height: 1.2; }
+        .slide-header { font-size: 48px; font-weight: 700; color: var(--emerald-dark); margin-bottom: 25px; border-left: 10px solid var(--emerald-medium); padding-left: 20px; line-height: 1.1; }
+        
+        p.subtitle { font-size: 26px; line-height: 1.6; color: #0f766e; margin: 0 0 30px 0; font-weight: 500; }
+        
+        /* Layout: หน้าแรก (Title) */
+        .title-layout { text-align: center; justify-content: center; align-items: center; height: 100%; }
+        .course-badge { background: var(--emerald-dark); color: white; padding: 10px 30px; border-radius: 8px; font-size: 24px; font-weight: 600; margin-bottom: 25px; }
+
+        /* Layout: สองคอลัมน์สำหรับรายละเอียดเชิงลึก */
+        .split-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 45px; margin-top: 10px; }
+        
+        .detail-list { list-style: none; padding: 0; margin: 0; }
+        .detail-list li { font-size: 24px; line-height: 1.5; margin-bottom: 18px; color: var(--emerald-dark); position: relative; padding-left: 35px; }
+        .detail-list li i { position: absolute; left: 0; top: 6px; color: var(--emerald-medium); font-size: 24px; }
+        .detail-list strong { font-size: 26px; color: #000; }
+
+        /* Layout: ตารางเปรียบเทียบในสไลด์ที่ 3 */
+        .tech-table { width: 100%; border-collapse: collapse; margin-top: 15px; background: var(--white); border-radius: 10px; overflow: hidden; box-shadow: 0 4px 15px rgba(0,0,0,0.05); }
+        .tech-table th { background: var(--emerald-medium); color: var(--white); font-size: 26px; padding: 15px 20px; text-align: left; }
+        .tech-table td { padding: 18px 20px; border-bottom: 1px solid #e2e8f0; font-size: 22px; line-height: 1.5; vertical-align: top; }
+        .tech-table tr:last-child td { border-bottom: none; }
+        .tech-table strong { font-size: 24px; color: var(--emerald-dark); }
+
+        /* --- 4. CONTROLLER COMPONENTS (ปุ่มควบคุมสไลด์) --- */
+        .numbertext { color: var(--emerald-dark); font-size: 24px; font-weight: 700; position: absolute; top: 25px; right: 40px; }
+        
+        .prev, .next {
+            cursor: pointer; position: absolute; top: 50%; width: auto; padding: 25px;
+            color: var(--emerald-dark); font-weight: bold; font-size: 45px; transition: 0.3s;
+            z-index: 10; user-select: none; margin-top: -40px;
+        }
+        .next { right: 15px; } .prev { left: 15px; }
+        .prev:hover, .next:hover { color: var(--emerald-bright); transform: scale(1.2); }
+
+        .dot-container { text-align: center; margin-top: 25px; }
+        .dot {
+            cursor: pointer; height: 16px; width: 16px; margin: 0 6px;
+            background-color: #047857; border-radius: 50%; display: inline-block; transition: 0.4s;
+        }
+        .active, .dot:hover { background-color: var(--emerald-bright); transform: scale(1.4); }
+
+        .fade { animation: fade-effect 0.6s ease-in-out; }
+        @keyframes fade-effect { from { opacity: 0.5; } to { opacity: 1; } }
+    </style>
+</head>
+<body>
+
+<div class="slideshow-container">
+
+  <!-- สไลด์ที่ 1: หน้าแนะนำรายวิชาอย่างเป็นทางการ -->
+  <div class="mySlides fade">
+    <div class="numbertext">สไลด์ที่ 01</div>
+    <div class="slide-content title-layout">
+        <div class="course-badge">หลักสูตรเทคโนโลยีสารสนเทศและนวัตกรรมซอฟต์แวร์</div>
+        <h1>การพัฒนาซอฟต์แวร์ด้วยเทคโนโลยี</h1>
+        <div style="height: 6px; width: 160px; background: var(--emerald-medium); margin: 20px 0;"></div>
+        <p style="font-size: 32px; max-width: 950px; text-align: center; line-height: 1.6; font-weight: 500;">
+            ศึกษาการประยุกต์ใช้เทคโนโลยีร่วมสมัย เครื่องมือ และกระบวนการวิศวกรรมซอฟต์แวร์ เพื่อส่งมอบผลิตภัณฑ์ที่มีคุณภาพ เสถียรภาพ และรองรับการขยายตัวในอนาคตได้อย่างมีประสิทธิภาพ
+        </p>
+    </div>
+  </div>
+
+  <!-- สไลด์ที่ 2: วงจร SDLC เวอร์ชันอธิบายรายละเอียดลึก -->
+  <div class="mySlides fade">
+    <div class="numbertext">สไลด์ที่ 02</div>
+    <div class="slide-content">
+        <div class="slide-header">กระบวนการและวงจรการพัฒนาซอฟต์แวร์ (SDLC)</div>
+        <p class="subtitle">หัวใจสำคัญของการทำงานอย่างเป็นระบบเพื่อลดข้อผิดพลาดในโครงการพัฒนาซอฟต์แวร์ขนาดใหญ่</p>
+        
+        <div class="split-layout">
+            <div>
+                <ul class="detail-list">
+                    <li>
+                        <i class="fa-solid fa-square-check"></i>
+                        <strong>1. การศึกษาและวิเคราะห์ (Analysis):</strong> เก็บรวบรวมความต้องการจากผู้ใช้งาน (User Requirements) เพื่อกำหนดขอบเขตระบบ แผนงบประมาณ และวิเคราะห์ความเป็นไปได้ทางเทคนิค
+                    </li>
+                    <li>
+                        <i class="fa-solid fa-square-check"></i>
+                        <strong>2. การออกแบบสถาปัตยกรรม (Design):</strong> กำหนดโครงสร้างซอฟต์แวร์ (เช่น Monolith หรือ Microservices) ออกแบบฐานข้อมูล ER-Diagram และเขียนแบบพิมพ์เขียว UI/UX
+                    </li>
+                </ul>
+            </div>
+            <div>
+                <ul class="detail-list">
+                    <li>
+                        <i class="fa-solid fa-square-check"></i>
+                        <strong>3. การเขียนโค้ดและทดสอบ (Dev & QA):</strong> ลงมือพัฒนาด้วยเทคโนโลยีที่เลือก ควบคู่กับการทดสอบระบบอัตโนมัติ (Automated Testing) เพื่อควบคุมคุณภาพและค้นหาข้อผิดพลาดก่อนใช้งานจริง
+                    </li>
+                    <li>
+                        <i class="fa-solid fa-square-check"></i>
+                        <strong>4. การติดตั้งและบำรุงรักษา (Deployment):</strong> การนำระบบขึ้นระบบคลาวด์ พร้อมทั้งมอนิเตอร์ประสิทธิภาพการทำงาน (Monitoring) และอัปเดตแพตช์ความปลอดภัยอย่างต่อเนื่อง
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+  </div>
+
+  <!-- สไลด์ที่ 3: ตารางเปรียบเทียบ เทคโนโลยีคอร์หลักอย่างละเอียด -->
+  <div class="mySlides fade">
+    <div class="numbertext">สไลด์ที่ 03</div>
+    <div class="slide-content">
+        <div class="slide-header">ระบบนิเวศเทคโนโลยีสมัยใหม่ (Modern Tech Stack)</div>
+        <p class="subtitle">การจำแนกเทคโนโลยีตามหน้าที่การทำงานในการพัฒนาระบบซอฟต์แวร์ระดับองค์กร</p>
+        
+        <table class="tech-table">
+            <thead>
+                <tr>
+                    <th style="width: 25%;">กลุ่มเทคโนโลยี</th>
+                    <th style="width: 35%;">บทบาทและหน้าที่สำคัญ</th>
+                    <th style="width: 40%;">เครื่องมือและภาษาที่นิยมใช้</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Frontend Development</strong></td>
+                    <td>จัดการและสร้างส่วนติดต่อผู้ใช้ (UI) เน้นความรวดเร็วในการแสดงผลและการตอบสนองที่ลื่นไหล</td>
+                    <td>HTML5, CSS3, JavaScript (ES6+), <span style="color: var(--emerald-medium); font-weight:600;">React, Vue.js, Angular, Next.js</span></td>
+                </tr>
+                <tr>
+                    <td><strong>Backend & Database</strong></td>
+                    <td>ประมวลผลข้อมูลทางฝั่งเซิร์ฟเวอร์ จัดการตรรกะทางธุรกิจ (Business Logic) และการจัดเก็บข้อมูลที่ปลอดภัย</td>
+                    <td>Node.js (TypeScript), Python, Go, Java | <span style="color: var(--emerald-medium); font-weight:600;">PostgreSQL, MongoDB, Redis</span></td>
+                </tr>
+                <tr>
+                    <td><strong>DevOps & Cloud</strong></td>
+                    <td>เน้นการจัดเตรียมโครงสร้างพื้นฐาน การทำระบบอัตโนมัติ (CI/CD) เพื่อส่งมอบซอฟต์แวร์อย่างไร้รอยต่อ</td>
+                    <td><span style="color: var(--emerald-medium); font-weight:600;">Docker, Kubernetes, GitHub Actions</span> | AWS, Google Cloud, Azure</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+  </div>
+
+  <!-- ปุ่มเลื่อนสไลด์หน้า-หลัง -->
+  <a class="prev" onclick="plusSlides(-1)">&#10094;</a>
+  <a class="next" onclick="plusSlides(1)">&#10095;</a>
+</div>
+
+<div class="dot-container">
+  <span class="dot" onclick="currentSlide(1)"></span>
+  <span class="dot" onclick="currentSlide(2)"></span>
+  <span class="dot" onclick="currentSlide(3)"></span>
+</div>
+
+<script>
+let slideIndex = 1;
+showSlides(slideIndex);
+
+function plusSlides(n) {
+  showSlides(slideIndex += n);
+}
+
+function currentSlide(n) {
+  showSlides(slideIndex = n);
+}
+
+function showSlides(n) {
+  let i;
+  let slides = document.getElementsByClassName("mySlides");
+  let dots = document.getElementsByClassName("dot");
+  if (n > slides.length) {slideIndex = 1}    
+  if (n < 1) {slideIndex = slides.length}
+  for (i = 0; i < slides.length; i++) {
+    slides[i].style.display = "none";  
+  }
+  for (i = 0; i < dots.length; i++) {
+    dots[i].className = dots[i].className.replace(" active", "");
+  }
+  slides[slideIndex-1].style.display = "block";  
+  dots[slideIndex-1].className += " active";
+}
+</script>
+
+</body>
+</html>
